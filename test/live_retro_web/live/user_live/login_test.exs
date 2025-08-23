@@ -1,6 +1,8 @@
 defmodule LiveRetroWeb.UserLive.LoginTest do
   use LiveRetroWeb.ConnCase, async: true
 
+  alias LiveRetro.Accounts.Schemas.UserToken
+
   import Phoenix.LiveViewTest
   import LiveRetro.AccountsFixtures
 
@@ -27,7 +29,7 @@ defmodule LiveRetroWeb.UserLive.LoginTest do
 
       assert html =~ "If your email is in our system"
 
-      assert LiveRetro.Repo.get_by!(LiveRetro.Accounts.UserToken, user_id: user.id).context ==
+      assert LiveRetro.Repo.get_by!(UserToken, user_id: user.id).context ==
                "login"
     end
 

@@ -1,13 +1,9 @@
 defmodule LiveRetro.AccountsFixtures do
-  @moduledoc """
-  This module defines test helpers for creating
-  entities via the `LiveRetro.Accounts` context.
-  """
+  alias LiveRetro.Accounts
+  alias LiveRetro.Accounts.Schemas.UserToken
+  alias LiveRetro.Accounts.Scope
 
   import Ecto.Query
-
-  alias LiveRetro.Accounts
-  alias LiveRetro.Accounts.Scope
 
   def unique_user_email, do: "user#{System.unique_integer()}@example.com"
   def valid_user_password, do: "hello world!"
@@ -65,7 +61,7 @@ defmodule LiveRetro.AccountsFixtures do
 
   def override_token_authenticated_at(token, authenticated_at) when is_binary(token) do
     LiveRetro.Repo.update_all(
-      from(t in Accounts.UserToken,
+      from(t in UserToken,
         where: t.token == ^token
       ),
       set: [authenticated_at: authenticated_at]
@@ -73,7 +69,7 @@ defmodule LiveRetro.AccountsFixtures do
   end
 
   def generate_user_magic_link_token(user) do
-    {encoded_token, user_token} = Accounts.UserToken.build_email_token(user, "login")
+    {encoded_token, user_token} = UserToken.build_email_token(user, "login")
     LiveRetro.Repo.insert!(user_token)
     {encoded_token, user_token.token}
   end
@@ -82,7 +78,7 @@ defmodule LiveRetro.AccountsFixtures do
     dt = DateTime.add(DateTime.utc_now(:second), amount_to_add, unit)
 
     LiveRetro.Repo.update_all(
-      from(ut in Accounts.UserToken, where: ut.token == ^token),
+      from(ut in UserToken, where: ut.token == ^token),
       set: [inserted_at: dt, authenticated_at: dt]
     )
   end

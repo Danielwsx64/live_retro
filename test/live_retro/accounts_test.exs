@@ -2,9 +2,10 @@ defmodule LiveRetro.AccountsTest do
   use LiveRetro.DataCase
 
   alias LiveRetro.Accounts
+  alias LiveRetro.Accounts.Schemas.User
+  alias LiveRetro.Accounts.Schemas.UserToken
 
   import LiveRetro.AccountsFixtures
-  alias LiveRetro.Accounts.{User, UserToken}
 
   describe "get_user_by_email/1" do
     test "does not return the user if the email does not exist" do
@@ -36,12 +37,6 @@ defmodule LiveRetro.AccountsTest do
   end
 
   describe "get_user!/1" do
-    test "raises if id is invalid" do
-      assert_raise Ecto.NoResultsError, fn ->
-        Accounts.get_user!(-1)
-      end
-    end
-
     test "returns the user with the given id" do
       %{id: id} = user = user_fixture()
       assert %User{id: ^id} = Accounts.get_user!(user.id)

@@ -22,7 +22,12 @@ config :live_retro, :scopes,
 
 config :live_retro,
   ecto_repos: [LiveRetro.Repo],
-  generators: [timestamp_type: :utc_datetime]
+  generators: [timestamp_type: :utc_datetime_usec]
+
+config :live_retro, LiveRetro.Repo,
+  migration_primary_key: [type: :binary_id],
+  migration_foreign_key: [type: :binary_id],
+  migration_timestamps: [type: :utc_datetime_usec]
 
 # Configures the endpoint
 config :live_retro, LiveRetroWeb.Endpoint,

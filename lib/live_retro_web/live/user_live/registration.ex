@@ -2,7 +2,7 @@ defmodule LiveRetroWeb.UserLive.Registration do
   use LiveRetroWeb, :live_view
 
   alias LiveRetro.Accounts
-  alias LiveRetro.Accounts.User
+  alias LiveRetro.Accounts.Schemas.User
 
   @impl true
   def render(assigns) do

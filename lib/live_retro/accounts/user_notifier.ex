@@ -2,25 +2,8 @@ defmodule LiveRetro.Accounts.UserNotifier do
   import Swoosh.Email
 
   alias LiveRetro.Mailer
-  alias LiveRetro.Accounts.User
+  alias LiveRetro.Accounts.Schemas.User
 
-  # Delivers the email using the application mailer.
-  defp deliver(recipient, subject, body) do
-    email =
-      new()
-      |> to(recipient)
-      |> from({"LiveRetro", "contact@example.com"})
-      |> subject(subject)
-      |> text_body(body)
-
-    with {:ok, _metadata} <- Mailer.deliver(email) do
-      {:ok, email}
-    end
-  end
-
-  @doc """
-  Deliver instructions to update a user email.
-  """
   def deliver_update_email_instructions(user, url) do
     deliver(user.email, "Update email instructions", """
 
@@ -38,9 +21,6 @@ defmodule LiveRetro.Accounts.UserNotifier do
     """)
   end
 
-  @doc """
-  Deliver instructions to log in with a magic link.
-  """
   def deliver_login_instructions(user, url) do
     case user do
       %User{confirmed_at: nil} -> deliver_confirmation_instructions(user, url)
@@ -80,5 +60,18 @@ defmodule LiveRetro.Accounts.UserNotifier do
 
     ==============================
     """)
+  end
+
+  defp deliver(recipient, subject, body) do
+    email =
+      new()
+      |> to(recipient)
+      |> from({"LiveRetro", "contact@example.com"})
+      |> subject(subject)
+      |> text_body(body)
+
+    with {:ok, _metadata} <- Mailer.deliver(email) do
+      {:ok, email}
+    end
   end
 end
