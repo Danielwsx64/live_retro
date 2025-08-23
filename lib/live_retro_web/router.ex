@@ -34,10 +34,10 @@ defmodule LiveRetroWeb.Router do
   scope "/", LiveRetroWeb do
     pipe_through [:browser, :require_authenticated_user]
 
-    get "/", PageController, :home
-
     live_session :require_authenticated_user,
       on_mount: [{LiveRetroWeb.UserAuth, :require_authenticated}] do
+      live "/", Home.HomeLive, :show
+
       live "/users/settings", UserLive.Settings, :edit
       live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
     end

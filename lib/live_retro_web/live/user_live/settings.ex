@@ -4,6 +4,7 @@ defmodule LiveRetroWeb.UserLive.Settings do
   on_mount {LiveRetroWeb.UserAuth, :require_sudo_mode}
 
   alias LiveRetro.Accounts
+  alias LiveRetroWeb.Components.ThemeSelect
 
   @impl true
   def render(assigns) do
@@ -62,6 +63,9 @@ defmodule LiveRetroWeb.UserLive.Settings do
           Save Password
         </.button>
       </.form>
+
+      <div class="divider" />
+      <ThemeSelect.form_select />
     </Layouts.app>
     """
   end
